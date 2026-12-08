@@ -1,0 +1,1083 @@
+
+/* =========================================
+   MINDSPRINT - HOMEPAGE STYLES
+========================================= */
+
+/* ---------- GLOBAL ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #151d36;
+    --purple: #6134c8;
+    --purple-dark: #5025b3;
+    --cream: #fff8f0;
+    --white: #ffffff;
+    --text: #17203d;
+    --muted: #62647c;
+    --border: #eee6ed;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   1. NAVIGATION BAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    height: 68px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4.5%;
+    gap: 25px;
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9270ff;
+}
+
+.logo-icon svg {
+    width: 39px;
+    height: 39px;
+    stroke-width: 2.2;
+}
+
+.purple {
+    color: #7044d5;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--purple);
+}
+
+.nav-links svg {
+    width: 18px;
+    height: 18px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.search-box {
+    width: 275px;
+    height: 43px;
+    background: #292f48;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 10px;
+}
+
+.search-box svg {
+    width: 19px;
+    height: 19px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+    font-size: 13px;
+}
+
+.search-box input::placeholder {
+    color: #dedbea;
+}
+
+.login-btn,
+.register-btn {
+    padding: 11px 22px;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.login-btn {
+    border: 1px solid #a8a7c2;
+}
+
+.register-btn {
+    background: var(--purple);
+}
+
+.login-btn:hover {
+    background: white;
+    color: var(--navy);
+}
+
+.register-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   2. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 285px;
+    padding: 32px 5.8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    background:
+        radial-gradient(circle at 75% 20%, #f0d9d2 0%, transparent 34%),
+        linear-gradient(110deg, #fffaf4, #f9e9df);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+    z-index: 2;
+}
+
+.small-label {
+    display: inline-block;
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(38px, 4.1vw, 66px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -2.5px;
+    margin-bottom: 14px;
+    color: #111831;
+}
+
+.hero-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.hero-content p {
+    color: #34344c;
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 520px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    margin-top: 23px;
+}
+
+.primary-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 28px;
+    background: var(--purple);
+    color: white;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-3px);
+}
+
+.primary-btn svg {
+    width: 18px;
+}
+
+.intro-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.play-icon {
+    width: 37px;
+    height: 37px;
+    border: 1.5px solid var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-icon svg {
+    width: 15px;
+    fill: var(--navy);
+}
+
+
+/* ---------- HERO IMAGE SPACE ---------- */
+
+
+/* HERO IMAGE POSITIONING */
+
+.hero-art {
+    width: 100%;
+    height: 285px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center right;
+}
+
+/* =========================================
+   3. FEATURES STRIP
+========================================= */
+
+.features {
+    width: 82%;
+    min-height: 75px;
+    margin: -1px auto 25px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #f1e8ed;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 12px 20px;
+    gap: 15px;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 5px 20px rgba(35, 23, 65, 0.04);
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex: 1;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.feature-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.feature-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 2.5;
+}
+
+.purple-bg {
+    background: #e8dcff;
+    color: #6134c8;
+}
+
+.green-bg {
+    background: #c9f4e9;
+    color: #159c80;
+}
+
+.yellow-bg {
+    background: #fff0c8;
+    color: #f2a500;
+}
+
+.pink-bg {
+    background: #ffdddd;
+    color: #e65c66;
+}
+
+
+/* =========================================
+   4. COURSES SECTION
+========================================= */
+
+.courses-section {
+    padding: 0 3.5%;
+    margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    font-size: 15px;
+    color: #45465e;
+}
+
+.view-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: 1px solid #dfd0f2;
+    border-radius: 25px;
+    color: var(--purple-dark);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.view-all:hover {
+    background: #eee5ff;
+}
+
+.view-all svg {
+    width: 17px;
+}
+
+
+/* ---------- COURSE GRID ---------- */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.course-card {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(40, 30, 70, 0.04);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(60, 40, 100, 0.10);
+}
+
+
+/* ---------- COURSE IMAGES ---------- */
+
+.course-image {
+    height: 108px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.course-image svg {
+    width: 68px;
+    height: 68px;
+    stroke-width: 1.8;
+}
+
+.git-image {
+    background: #e8dcff;
+    color: #28204c;
+}
+
+.github-image {
+    background: #d2f6e9;
+    color: #151d36;
+}
+
+.github-image svg {
+    width: 77px;
+    height: 77px;
+}
+
+.branching-image {
+    background: #ffe2bd;
+    color: #27314b;
+}
+
+.collaboration-image {
+    background: #dceaff;
+    color: #27314b;
+}
+
+
+/* ---------- COURSE DETAILS ---------- */
+
+.course-info {
+    padding: 13px 15px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-info h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.course-info p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #50516a;
+    min-height: 39px;
+}
+
+.course-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 12px;
+}
+
+.duration {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: #50516a;
+}
+
+.duration svg {
+    width: 16px;
+    height: 16px;
+}
+
+.course-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 12px;
+    background: var(--purple);
+    color: white;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.course-btn:hover {
+    background: var(--purple-dark);
+}
+
+.course-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* =========================================
+   5. QUIZ + LEADERBOARD
+========================================= */
+
+.bottom-section {
+    padding: 0 3%;
+    margin-top: 29px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+
+/* ---------- QUIZ CARD ---------- */
+
+.quiz-card {
+    min-height: 177px;
+    background: linear-gradient(115deg, #18223f, #24234e);
+    color: white;
+    border-radius: 21px;
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    padding: 23px 27px;
+    position: relative;
+    overflow: hidden;
+}
+
+.quiz-card::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: rgba(111, 69, 205, 0.55);
+    right: -90px;
+    bottom: -150px;
+}
+
+.quiz-trophy {
+    width: 160px;
+    min-width: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.quiz-trophy svg {
+    width: 95px;
+    height: 95px;
+    color: #ffb72e;
+    stroke-width: 1.5;
+}
+
+.quiz-trophy span {
+    position: absolute;
+    top: -12px;
+    right: 10px;
+    font-size: 25px;
+}
+
+.quiz-content {
+    position: relative;
+    z-index: 2;
+}
+
+.quiz-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.quiz-label svg {
+    color: #ffc02e;
+    width: 18px;
+}
+
+.quiz-content h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.quiz-content p {
+    color: #e0dff0;
+    font-size: 15px;
+}
+
+.quiz-btn {
+    margin-top: 17px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffca45;
+    color: #20213c;
+    padding: 11px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.quiz-btn:hover {
+    background: #ffb91e;
+    transform: translateY(-2px);
+}
+
+.quiz-btn svg {
+    width: 17px;
+}
+
+
+/* ---------- LEADERBOARD ---------- */
+
+.leaderboard-card {
+    min-height: 177px;
+    background: #f4eaf8;
+    border: 1px solid #eee0f0;
+    border-radius: 21px;
+    padding: 16px 22px;
+    overflow: hidden;
+}
+
+.leaderboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.leaderboard-heading h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.leaderboard-heading h2 svg {
+    color: #edae24;
+    width: 27px;
+    height: 27px;
+}
+
+.leaderboard-heading a {
+    color: var(--purple-dark);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.leaderboard-heading a svg {
+    width: 15px;
+}
+
+.leader-row {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid #e9dce9;
+    font-size: 13px;
+}
+
+.leader-row:last-child {
+    border-bottom: none;
+}
+
+.rank {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.gold {
+    background: #f8b72c;
+}
+
+.silver {
+    background: #aeb4c8;
+}
+
+.bronze {
+    background: #d9824e;
+}
+
+.student-name {
+    flex: 1;
+    font-weight: 600;
+}
+
+.leader-row strong {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   6. FOOTER
+========================================= */
+
+.footer {
+    background: var(--navy);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.footer > p {
+    color: #c4c4d5;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #a98bff;
+}
+
+.footer .copyright {
+    font-size: 11px;
+    color: #9295ac;
+}
+
+
+/* =========================================
+   7. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 0 3%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .nav-links a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .search-box {
+        width: 180px;
+    }
+
+    .hero {
+        padding: 30px 4%;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 760px) {
+
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 13px 5%;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-content h3 {
+        font-size: 17px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-art {
+        height: 150px;
+    }
+
+    .features {
+        width: 92%;
+        flex-wrap: wrap;
+        padding: 15px;
+        gap: 18px;
+    }
+
+    .feature-item {
+        flex: 0 0 43%;
+        justify-content: flex-start;
+        font-size: 13px;
+    }
+
+    .feature-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .courses-section {
+        padding: 0 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-section {
+        padding: 0 5%;
+    }
+
+    .quiz-card {
+        padding: 20px;
+        gap: 10px;
+    }
+
+    .quiz-trophy {
+        width: 75px;
+        min-width: 65px;
+    }
+
+    .quiz-trophy svg {
+        width: 65px;
+        height: 65px;
+    }
+
+    .quiz-content h2 {
+        font-size: 18px;
+    }
+
+    .quiz-content p {
+        font-size: 12px;
+    }
+
+    .leaderboard-card {
+        padding: 15px;
+    }
+
+    .leaderboard-heading h2 {
+        font-size: 17px;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-buttons {
+        gap: 13px;
+    }
+
+    .primary-btn {
+        padding: 12px 17px;
+        font-size: 13px;
+    }
+
+    .intro-btn {
+        font-size: 12px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .view-all {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .quiz-trophy {
+        display: none;
+    }
+
+    .leaderboard-heading a {
+        font-size: 10px;
+    }
+
+
+/* FULL WIDTH HERO IMAGE */
+.hero-banner {
+    width: 100%;
+    height: 100px;
+    overflow: hidden;
+}
+
+.hero-banner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 55%;
+}
+
+/* HERO TEXT BELOW IMAGE */
+.hero {
+    display: block;
+    min-height: auto;
+    padding: 35px 6%;
+    background: #fff8f0;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-art {
+    display: none;
+}
+
+/* RESPONSIVE IMAGE */
+@media (max-width: 768px) {
+    .hero-banner {
+        height: 90px;
+    }
+}
+}

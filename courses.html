@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MindSprint | Git Basics</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f7fc;
+            color: #24213a;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .purple {
+            color: #7952d8;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #7952d8;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .breadcrumb {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .heading h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .video-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #171525;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        #player {
+            width: 100%;
+            height: 100%;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #ece9f5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #7952d8;
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 13px;
+            background: #f1edff;
+            color: #7952d8;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .lesson-info {
+            background: white;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .lesson-info h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .lesson-info p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .lesson-details {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            color: #7952d8;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            margin-top: 50px;
+        }
+
+        @media(max-width:600px) {
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .navbar {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+        <div class="logo">
+            Mind<span class="purple">Sprint</span>
+        </div>
+
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+
+    <main class="container">
+
+        <div class="breadcrumb">
+            Home / Explore Courses / Git Basics
+        </div>
+
+        <!-- COURSE HEADING -->
+
+        <section class="heading">
+
+            <h1>Git Basics</h1>
+
+            <p>
+                Learn Git from scratch and understand how developers
+                manage their code in real-world projects.
+            </p>
+
+        </section>
+
+
+        <!-- VIDEO SECTION -->
+
+        <section class="video-card">
+
+            <div class="video-wrapper">
+                <div id="player"></div>
+            </div>
+
+
+            <!-- WATCH PROGRESS -->
+
+            <div class="progress-heading">
+
+                <span>Your Watch Progress</span>
+
+                <span id="percentage">0%</span>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div class="progress-fill" id="progressBar"></div>
+
+            </div>
+
+
+            <div class="progress-info">
+
+                <span id="watchedTime">0:00 watched</span>
+
+                <span id="totalTime">Loading duration...</span>
+
+            </div>
+
+
+            <div class="status" id="status">
+                Start watching to track your progress!
+            </div>
+
+        </section>
+
+
+        <!-- LESSON INFORMATION -->
+
+        <section class="lesson-info">
+
+            <h2>About this lesson</h2>
+
+            <p>
+                In this lesson, you will understand what Git is,
+                why developers use it and how version control helps
+                teams work together on software projects.
+            </p>
+
+
+            <div class="lesson-details">
+
+                <span>📚 Beginner Level</span>
+
+                <span>🎥 Video Lesson</span>
+
+                <span>💻 Git & GitHub</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        © 2026 MindSprint. All rights reserved.
+    </footer>
+
+
+    <!-- YOUTUBE IFRAME API -->
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+
+        // Replace this with your YouTube video ID
+        const VIDEO_ID = "YOUR_VIDEO_ID";
+
+        // Unique progress key for this course
+        const STORAGE_KEY = "mindsprint_git_basics_progress";
+
+        let player;
+        let timer = null;
+
+        let watchedSeconds = Number(
+            localStorage.getItem(STORAGE_KEY) || 0
+        );
+
+        let lastVideoTime = null;
+
+
+        // FORMAT TIME
+
+        function formatTime(seconds) {
+
+            seconds = Math.floor(seconds || 0);
+
+            const minutes = Math.floor(seconds / 60);
+
+            const remainingSeconds = seconds % 60;
+
+            return minutes + ":" +
+                String(remainingSeconds).padStart(2, "0");
+
+        }
+
+
+        // UPDATE PROGRESS BAR
+
+        function updateProgress() {
+
+            if (!player || typeof player.getDuration !== "function") {
+                return;
+            }
+
+            const duration = player.getDuration();
+
+            if (!duration) return;
+
+            const percentage = Math.min(
+                100,
+                Math.round((watchedSeconds / duration) * 100)
+            );
+
+            document.getElementById("progressBar").style.width =
+                percentage + "%";
+
+            document.getElementById("percentage").textContent =
+                percentage + "%";
+
+            document.getElementById("watchedTime").textContent =
+                formatTime(watchedSeconds) + " watched";
+
+            document.getElementById("totalTime").textContent =
+                formatTime(duration) + " total";
+
+            if (percentage >= 90) {
+
+                document.getElementById("status").textContent =
+                    "🎉 Course completed! Great job!";
+
+            } else if (percentage > 0) {
+
+                document.getElementById("status").textContent =
+                    "Your progress is saved. Keep learning!";
+
+            } else {
+
+                document.getElementById("status").textContent =
+                    "Start watching to track your progress!";
+
+            }
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                watchedSeconds
+            );
+
+        }
+
+
+        // TRACK ACTUAL VIDEO PLAYBACK
+
+        function trackProgress() {
+
+            if (!player) return;
+
+            const currentTime = player.getCurrentTime();
+
+            if (lastVideoTime !== null) {
+
+                const difference = currentTime - lastVideoTime;
+
+                // Ignore large jumps caused by seeking
+                if (difference > 0 && difference <= 3) {
+
+                    watchedSeconds += difference;
+
+                    const duration = player.getDuration();
+
+                    watchedSeconds = Math.min(
+                        watchedSeconds,
+                        duration
+                    );
+
+                }
+
+            }
+
+            lastVideoTime = currentTime;
+
+            updateProgress();
+
+        }
+
+
+        // YOUTUBE PLAYER READY
+
+        function onYouTubeIframeAPIReady() {
+
+            if (VIDEO_ID === "YOUR_VIDEO_ID") {
+
+                document.getElementById("status").textContent =
+                    "Please add your YouTube video ID in the code.";
+
+                return;
+
+            }
+
+            player = new YT.Player("player", {
+
+                videoId: VIDEO_ID,
+
+                playerVars: {
+                    autoplay: 0,
+                    controls: 1,
+                    rel: 0
+                },
+
+                events: {
+
+                    onReady: function(event) {
+
+                        const duration = event.target.getDuration();
+
+                        if (watchedSeconds > 0 && duration > 0) {
+
+                            watchedSeconds = Math.min(
+                                watchedSeconds,
+                                duration
+                            );
+
+                            event.target.seekTo(
+                                watchedSeconds,
+                                true
+                            );
+
+                        }
+
+                        updateProgress();
+
+                    },
+
+                    onStateChange: function(event) {
+
+                        if (event.data === YT.PlayerState.PLAYING) {
+
+                            lastVideoTime = player.getCurrentTime();
+
+                            if (!timer) {
+
+                                timer = setInterval(
+                                    trackProgress,
+                                    1000
+                                );
+
+                            }
+
+                        }
+
+                        else {
+
+                            if (timer) {
+
+                                clearInterval(timer);
+
+                                timer = null;
+
+                            }
+
+                            lastVideoTime = null;
+
+                            updateProgress();
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
